@@ -1,29 +1,70 @@
 {
   "expo": {
-    "name": "mobile-mapcloud",
-    "slug": "mobile-mapcloud",
+    "name": "Mobile MapCloud - Entregas",
+    "slug": "mobile-mapcloud-deliveries",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "description": "Sistema de gestão de entregas para entregadores - Modo offline com sincronização automática",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#2196F3"
     },
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mapcloud.deliveries",
+      "buildNumber": "1.0.0",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Este app precisa acessar a câmera para capturar fotos das entregas",
+        "NSLocationWhenInUseUsageDescription": "Este app precisa acessar a localização para navegação e rastreamento de entregas",
+        "NSPhotoLibraryUsageDescription": "Este app precisa acessar a galeria para selecionar fotos das entregas"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#2196F3"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.mapcloud.deliveries",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_BACKGROUND_LOCATION"
+      ],
+      "softwareKeyboardLayoutMode": "pan"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-image-picker",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permitir acesso à câmera para capturar fotos das entregas"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "mobile-mapcloud-deliveries"
+      }
     }
   }
 }
